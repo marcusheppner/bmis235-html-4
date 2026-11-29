@@ -11,7 +11,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="Marcus Heppner">
 <title>The Timeline - Behind the Entry</title>
-<link rel="stylesheet" href="styles.css?v=30">
+<link rel="stylesheet" href="styles.css?v=33">
 </head>
 <body>
 
@@ -55,12 +55,27 @@
             <p>Nothing has been recorded yet because no cash moved. The adjustment records the revenue or expense <em>and</em> what's now owed: a <strong>receivable</strong> (someone owes you) or a <strong>payable</strong> (you owe someone).</p>
         </div>
     </div>
+    <h3 class="sub">Which accounts pair up</h3>
+    <p>Every adjusting entry pairs <b>one balance sheet account</b> with <b>one income statement account</b>. There are only four pairs:</p>
+    <table class="pair-grid">
+        <thead><tr><th></th><th>Asset</th><th>Liability</th></tr></thead>
+        <tbody>
+            <tr><th>Deferral<small>cash first</small></th>
+                <td><b>Asset &harr; Expense</b><span>Paid ahead, then used up. Asset &darr;, Expense &uarr;</span><em>Prepaid Rent, Prepaid Insurance, Supplies, Depreciation</em></td>
+                <td><b>Liability &harr; Revenue</b><span>Paid ahead by a customer, then earned. Liability &darr;, Revenue &uarr;</span><em>Deferred Revenue</em></td></tr>
+            <tr><th>Accrual<small>work or use first</small></th>
+                <td><b>Asset &harr; Revenue</b><span>Earned before cash comes in. Asset &uarr;, Revenue &uarr;</span><em>Accounts Receivable, Interest Receivable</em></td>
+                <td><b>Liability &harr; Expense</b><span>Incurred before cash goes out. Liability &uarr;, Expense &uarr;</span><em>Salaries and Wages Payable, Interest Payable, Rent Payable, Income Tax Payable</em></td></tr>
+        </tbody>
+    </table>
+    <p class="small-note">The story decides the row (which clock moved first) and the column (does the company own something or owe something?). The pair follows from both.</p>
+
     <div class="plain rules">
         <strong>Ask these three questions about every adjustment</strong>
         <ol>
             <li><b>What actually happened</b> in the business this period? (Was space used? Was work done? Did time pass on a loan?)</li>
             <li><b>Which clock moved first</b>, cash or the work/use? That tells you deferral or accrual.</li>
-            <li><b>What does the company really own or owe now</b> that the books don't show yet? That's your balance sheet account. The revenue or expense is the other one.</li>
+            <li><b>What does the company really own or owe now</b> that the books don't show yet? Owning points to an <b>asset</b>, owing to a <b>liability</b>. Put that together with question 2 and the grid above gives you the pair.</li>
         </ol>
         <p>Every adjusting entry has <b>one balance sheet account and one income statement account</b>, and it <b>never uses Cash</b>.</p>
     </div>
@@ -76,6 +91,7 @@
         <div class="role" id="tl-family"></div>
         <h3 id="tl-name"></h3>
         <p class="tl-setup" id="tl-setup"></p>
+        <p class="pair-badge" id="tl-pair"></p>
 
         <div class="tl-track" id="tl-track"></div>
         <input type="range" id="tl-slider" min="0" max="0" value="0" aria-label="Move through time">
@@ -107,7 +123,7 @@
 
 <footer>Built by Marcus Heppner &middot; BMIS 235 &middot; Based on Phillips, <em>Fundamentals of Financial Accounting</em></footer>
 
-<script src="data.js?v=30"></script>
-<script src="timeline.js?v=30"></script>
+<script src="data.js?v=33"></script>
+<script src="timeline.js?v=33"></script>
 </body>
 </html>

@@ -7,7 +7,8 @@ const STEPS = [
         return '<p><span class="tag ' + s.timing.label.toLowerCase() + '">' + s.timing.label + "</span> " + s.timing.why + "</p>"; } },
     { q: "At period end, what does the company really own or owe that the books don't show yet?", a: function (s) { return "<p>" + s.owns + "</p>"; } },
     { q: "Which accounts change, and why?", a: function (s) {
-        return '<ul class="acct-list">' + s.accounts.map(function (a) {
+        const pair = pairOf(s.entry.map(function (e) { return e[0]; }));
+        return (pair ? '<p class="pair-badge"><b>' + pair.text + "</b> " + pair.how + "</p>" : "") + '<ul class="acct-list">' + s.accounts.map(function (a) {
             return '<li><span class="arrow ' + a[1] + '">' + (a[1] === "up" ? "&uarr;" : "&darr;") + "</span><strong>" + a[0] + "</strong> " + a[2] + "</li>";
         }).join("") + "</ul>"; } },
     { q: "So the adjusting entry is&hellip;", a: function (s) {

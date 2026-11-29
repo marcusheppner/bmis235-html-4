@@ -28,6 +28,9 @@ function choose(id) {
     document.getElementById("tl-family").textContent = adj.family === "deferral" ? "Deferral: cash first" : "Accrual: work or use first";
     document.getElementById("tl-name").textContent = adj.name;
     document.getElementById("tl-setup").textContent = adj.setup;
+    const adjPoint = adj.points.find(function (pt) { return pt.adjust; });
+    const pair = adjPoint && pairOf(adjPoint.entry.map(function (l) { return l[0]; }));
+    document.getElementById("tl-pair").innerHTML = pair ? "<b>" + pair.text + "</b> " + pair.how : "";
     document.getElementById("bs-name").textContent = adj.bsName;
     document.getElementById("is-name").textContent = adj.isName;
     const n = adj.points.length;

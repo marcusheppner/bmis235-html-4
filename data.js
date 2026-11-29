@@ -634,3 +634,26 @@ const QUIZ_4 = [
 ];
 
 const QUIZZES = [QUIZ, QUIZ_2, QUIZ_3, QUIZ_4];
+
+/* ---------- THE PAIRING FRAMEWORK (from class / Phillips) ----------
+   Deferrals pair  Asset ↔ Expense      or  Liability ↔ Revenue
+   Accruals pair   Asset ↔ Revenue      or  Liability ↔ Expense
+   pairOf() reads the two accounts in an adjusting entry and names the pair. */
+const PAIRS = {
+  "deferral-asset":     { family: "Deferral", bs: "Asset",     is: "Expense", text: "Deferral: Asset ↔ Expense", how: "An asset paid for in advance is used up: the asset goes down and the expense goes up." },
+  "deferral-liability": { family: "Deferral", bs: "Liability", is: "Revenue", text: "Deferral: Liability ↔ Revenue", how: "Cash received in advance is earned: the liability goes down and the revenue goes up." },
+  "accrual-asset":      { family: "Accrual",  bs: "Asset",     is: "Revenue", text: "Accrual: Asset ↔ Revenue", how: "Revenue earned before cash comes in: a receivable (asset) and the revenue both go up." },
+  "accrual-liability":  { family: "Accrual",  bs: "Liability", is: "Expense", text: "Accrual: Liability ↔ Expense", how: "An expense incurred before cash goes out: a payable (liability) and the expense both go up." }
+};
+function isIncomeAcct(a) { return /Revenue$|Expense$/.test(a) && a !== "Deferred Revenue"; }
+function isLiabilityAcct(a) { return /Payable$/.test(a) || a === "Deferred Revenue"; }
+function pairOf(accts) {
+  if (!accts) return null;
+  const is = accts.find(isIncomeAcct), bs = accts.find(function (a) { return !isIncomeAcct(a); });
+  if (!is || !bs) return null;
+  const liab = isLiabilityAcct(bs), rev = /Revenue$/.test(is);
+  if (!liab && !rev) return PAIRS["deferral-asset"];
+  if (liab && rev) return PAIRS["deferral-liability"];
+  if (!liab && rev) return PAIRS["accrual-asset"];
+  return PAIRS["accrual-liability"];
+}

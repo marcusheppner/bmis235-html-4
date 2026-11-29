@@ -776,3 +776,20 @@ main.main-top + header.hero { margin-top: 0; }
 .quiz-pick .pick-count { color: var(--gold); font-weight: 700; }
 .quiz-pick.taken { border-left-color: #2f6f4f; }
 .quiz-pick.taken .pick-count { color: #2f6f4f; }
+/* Pairing framework */
+.pair-grid { width: 100%; border-collapse: separate; border-spacing: 8px; margin: 4px -8px 6px; }
+.pair-grid thead th { font-family: var(--sans); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); text-align: left; padding: 0 4px; }
+.pair-grid tbody th { font-family: var(--display); color: var(--plum); text-align: left; vertical-align: top; width: 120px; padding-top: 12px; }
+.pair-grid tbody th small { display: block; font-family: var(--sans); font-size: 12px; color: var(--muted); font-weight: 400; }
+.pair-grid td { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--plum); padding: 12px 14px; vertical-align: top; }
+.pair-grid tr:last-child td { border-top-color: #2f6f4f; }
+.pair-grid td b { display: block; font-family: var(--display); font-size: 18px; color: var(--plum); }
+.pair-grid td span { display: block; margin: 4px 0; }
+.pair-grid td em { display: block; font-size: 14px; color: var(--muted); }
+.pair-badge { background: #eef2f8; border-left: 4px solid var(--plum); padding: 8px 12px; font-size: 16px; }
+.pair-badge b { color: var(--plum); margin-right: 4px; }
+@media (max-width: 640px) {
+    .pair-grid, .pair-grid tbody, .pair-grid tr, .pair-grid td, .pair-grid tbody th { display: block; width: auto; }
+    .pair-grid thead { display: none; }
+    .pair-grid td { margin-bottom: 8px; }
+}

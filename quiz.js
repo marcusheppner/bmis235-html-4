@@ -85,6 +85,7 @@ function submit(chosenEntry, btn) {
         '<div class="plain quiz-feedback ' + (full ? "good" : "bad") + '">' + verdict +
         '<p><b>What happened:</b> ' + right.text + "</p>" +
         '<p><b>The entry:</b> ' + (right.entry ? "Debit " + right.entry[0] + ", Credit " + right.entry[1] : "No adjusting entry needed") + "</p>" +
+        (pairOf(right.entry) ? '<p class="pair-badge"><b>' + pairOf(right.entry).text + "</b> " + pairOf(right.entry).how + "</p>" : "") +
         "<p>" + q.explain + "</p></div>" +
         '<div class="row"><button type="button" id="next" style="margin-left:auto">' + (qi + 1 < order.length ? "Next situation &rarr;" : "See my score &rarr;") + "</button></div>";
     document.getElementById("next").addEventListener("click", function () {
