@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!--
+  Author: Marcus Heppner
+  GU username: marcusheppner
+  Course: BMIS 235 - Final (Path 2: Full build)
+  Page: Tool 2 - The Stories. Click through the business event behind each entry.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Marcus Heppner">
+<title>The Stories - Behind the Entry</title>
+<link rel="stylesheet" href="styles.css?v=30">
+</head>
+<body>
+
+<nav>
+    <a class="brand" href="index.html">Behind the Entry</a>
+    <a href="index.html">Home</a>
+    <a href="timeline.html">Timeline</a>
+    <a class="active" href="stories.html">Stories</a>
+    <a href="quiz.html">Quiz</a>
+</nav>
+
+<header class="hero">
+    <div class="kicker">Tool 2 &middot; Walk through it</div>
+    <h1>The Stories</h1>
+    <p>Start with one sentence. Before any account names, figure out what actually happened. Then let the story pick the accounts.</p>
+</header>
+
+<main>
+<section>
+    <h2>Pick a story</h2>
+    <p>Each step asks a question first. Answer it in your head, then click <strong>Show</strong> to check yourself.</p>
+    <div class="chips" id="story-pick"></div>
+
+    <div class="card story-card">
+        <div class="role" id="st-count"></div>
+        <h3 id="st-title"></h3>
+        <blockquote class="st-prompt" id="st-prompt"></blockquote>
+        <ol class="st-steps" id="st-steps"></ol>
+        <div class="row">
+            <button type="button" class="ghost" id="st-all">Show all steps</button>
+            <button type="button" id="st-next-story" style="margin-left:auto">Next story &rarr;</button>
+        </div>
+    </div>
+</section>
+
+<section>
+    <p class="next-tool">Ready to try new situations on your own? <a href="quiz.html">Take the Quiz &rarr;</a></p>
+</section>
+</main>
+
+<footer>Built by Marcus Heppner &middot; BMIS 235 &middot; Based on Phillips, <em>Fundamentals of Financial Accounting</em></footer>
+
+<script src="data.js?v=30"></script>
+<script src="stories.js?v=30"></script>
+</body>
+</html>

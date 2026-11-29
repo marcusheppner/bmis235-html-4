@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<!--
+  Author: Marcus Heppner
+  GU username: marcusheppner
+  Course: BMIS 235 - Final (Path 2: Full build)
+  Page: Tool 1 - The Timeline. Accruals and deferrals shown on a timeline.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Marcus Heppner">
+<title>The Timeline - Behind the Entry</title>
+<link rel="stylesheet" href="styles.css?v=30">
+</head>
+<body>
+
+<nav>
+    <a class="brand" href="index.html">Behind the Entry</a>
+    <a href="index.html">Home</a>
+    <a class="active" href="timeline.html">Timeline</a>
+    <a href="stories.html">Stories</a>
+    <a href="quiz.html">Quiz</a>
+</nav>
+
+<header class="hero">
+    <div class="kicker">Tool 1 &middot; See it</div>
+    <h1>The Timeline</h1>
+    <p>Every adjustment is about two clocks that don't line up: <strong>when cash moves</strong> and <strong>when the work or use happens</strong>.</p>
+</header>
+
+<main>
+
+<section id="two-clocks">
+    <h2>The big idea: two clocks</h2>
+    <div class="grid">
+        <div class="card clock-card">
+            <div class="role">Deferral</div>
+            <h3>Cash first, work or use later</h3>
+            <div class="clock-line">
+                <span class="clk cash">Cash moves</span><span class="clk-arrow"></span>
+                <span class="clk close">Period ends</span><span class="clk-arrow"></span>
+                <span class="clk work">Work or use finishes</span>
+            </div>
+            <p>The cash created an <strong>asset</strong> (you paid ahead: Prepaid Rent, Supplies, Equipment) or a <strong>liability</strong> (you were paid ahead: Deferred Revenue). The adjustment moves the part that's been <em>used or earned</em> into the income statement.</p>
+        </div>
+        <div class="card clock-card">
+            <div class="role">Accrual</div>
+            <h3>Work or use first, cash later</h3>
+            <div class="clock-line">
+                <span class="clk work">Work or use happens</span><span class="clk-arrow"></span>
+                <span class="clk close">Period ends</span><span class="clk-arrow"></span>
+                <span class="clk cash">Cash moves</span>
+            </div>
+            <p>Nothing has been recorded yet because no cash moved. The adjustment records the revenue or expense <em>and</em> what's now owed: a <strong>receivable</strong> (someone owes you) or a <strong>payable</strong> (you owe someone).</p>
+        </div>
+    </div>
+    <div class="plain rules">
+        <strong>Ask these three questions about every adjustment</strong>
+        <ol>
+            <li><b>What actually happened</b> in the business this period? (Was space used? Was work done? Did time pass on a loan?)</li>
+            <li><b>Which clock moved first</b>, cash or the work/use? That tells you deferral or accrual.</li>
+            <li><b>What does the company really own or owe now</b> that the books don't show yet? That's your balance sheet account. The revenue or expense is the other one.</li>
+        </ol>
+        <p>Every adjusting entry has <b>one balance sheet account and one income statement account</b>, and it <b>never uses Cash</b>.</p>
+    </div>
+</section>
+
+<section id="explore">
+    <h2>Walk the timeline</h2>
+    <p>Pick an adjustment, then drag the slider (or click a date) to move through time. Watch which accounts change, and when.</p>
+    <div class="picker-group"><span class="picker-label">Deferrals</span><div class="chips" id="pick-deferral"></div></div>
+    <div class="picker-group"><span class="picker-label">Accruals</span><div class="chips" id="pick-accrual"></div></div>
+
+    <div class="card tl-card" id="tl-card">
+        <div class="role" id="tl-family"></div>
+        <h3 id="tl-name"></h3>
+        <p class="tl-setup" id="tl-setup"></p>
+
+        <div class="tl-track" id="tl-track"></div>
+        <input type="range" id="tl-slider" min="0" max="0" value="0" aria-label="Move through time">
+
+        <div class="tl-step">
+            <div class="tl-date" id="tl-date"></div>
+            <h4 id="tl-title"></h4>
+            <p id="tl-story"></p>
+            <div id="tl-entry"></div>
+        </div>
+
+        <h3 class="sub">On the books at this point</h3>
+        <div class="bars">
+            <div class="bar-row"><span class="bar-name" id="bs-name"></span><div class="bar-track"><div class="bar-fill bs" id="bs-fill"></div></div><span class="bar-val" id="bs-val"></span></div>
+            <div class="bar-row"><span class="bar-name" id="is-name"></span><div class="bar-track"><div class="bar-fill is" id="is-fill"></div></div><span class="bar-val" id="is-val"></span></div>
+        </div>
+        <div class="row tl-nav">
+            <button type="button" class="ghost" id="tl-prev">&larr; Earlier</button>
+            <button type="button" id="tl-next">Later &rarr;</button>
+        </div>
+    </div>
+</section>
+
+<section>
+    <p class="next-tool">Next: try reading situations as stories in <a href="stories.html">The Stories &rarr;</a></p>
+</section>
+
+</main>
+
+<footer>Built by Marcus Heppner &middot; BMIS 235 &middot; Based on Phillips, <em>Fundamentals of Financial Accounting</em></footer>
+
+<script src="data.js?v=30"></script>
+<script src="timeline.js?v=30"></script>
+</body>
+</html>

@@ -3,70 +3,60 @@
   Author: Marcus Heppner
   GU username: marcusheppner
   Course: BMIS 235 - Final (Path 2: Full build)
-  Page: Quiz - syntax, spot the error, and progress (including scenarios).
+  Page: Tool 3 - The Quiz. Pick the business event first; the accounts for that event open after.
 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="Marcus Heppner">
-<title>Quiz - Embedding 101</title>
-<link rel="stylesheet" href="styles.css?v=22">
+<title>The Quiz - Behind the Entry</title>
+<link rel="stylesheet" href="styles.css?v=30">
 </head>
 <body>
 
 <nav>
-    <a class="brand" href="index.html">Embedding 101</a>
-    <a href="index.html">Guide</a>
-    <a href="podcast.html">Podcast</a>
-    <a href="scenarios.html">Scenarios</a>
-    <a href="my-gallery.html">My Gallery</a>
+    <a class="brand" href="index.html">Behind the Entry</a>
+    <a href="index.html">Home</a>
+    <a href="timeline.html">Timeline</a>
+    <a href="stories.html">Stories</a>
     <a class="active" href="quiz.html">Quiz</a>
 </nav>
 
 <header class="hero">
-    <div class="kicker">Check yourself</div>
-    <h1>Quiz</h1>
-    <p>Two quizzes: one on correct syntax, one on spotting what's wrong in code that doesn't do what it should.
-       Every answer links back to the guide that explains it.</p>
-    <div class="toc quiz-tabs" role="tablist">
-        <a href="#syntax" data-tab="syntax" role="tab">Correct syntax</a>
-        <a href="#spot" data-tab="spot" role="tab">Spot the error</a>
-        <a href="#progress" data-tab="progress" role="tab">My progress</a>
-    </div>
+    <div class="kicker">Tool 3 &middot; Practice it</div>
+    <h1>The Quiz</h1>
+    <p>New situations. First pick what actually happened. Only then do the accounts open up, and you only get credit when <strong>both</strong> are right.</p>
 </header>
 
 <main>
-<section id="syntax" class="quiz-panel">
-    <h2>Correct syntax</h2>
-    <div class="row"><span class="score-line" id="sy-score"></span>
-        <button type="button" class="ghost" id="sy-reset" style="margin-left:auto">Retake</button></div>
-    <div id="sy-list"></div>
-</section>
+<section>
+    <div class="quiz-tabs">
+        <a href="#" id="tab-quiz" class="on">Quiz</a>
+        <a href="#" id="tab-results">My results</a>
+    </div>
 
-<section id="spot" class="quiz-panel" hidden>
-    <h2>Spot the error</h2>
-    <p class="note-tip">Each question gives a goal and some code that doesn't meet it. Find what's wrong.</p>
-    <div class="row"><span class="score-line" id="sp-score"></span>
-        <button type="button" class="ghost" id="sp-reset" style="margin-left:auto">Retake</button></div>
-    <div id="sp-list"></div>
-</section>
+    <div id="quiz-view">
+        <div class="card" id="quiz-start">
+            <h3>How it works</h3>
+            <ol class="how-steps">
+                <li>Read the situation.</li>
+                <li><strong>Pick the business event</strong>: what actually happened. You can change your pick until you choose accounts.</li>
+                <li>The <strong>accounts for the event you picked</strong> open up. Pick the debit and credit.</li>
+                <li>You get credit only if the event <em>and</em> the accounts are right. Right accounts with the wrong story don't count.</li>
+            </ol>
+            <button type="button" id="start">Start the quiz (<span id="q-total"></span> situations)</button>
+        </div>
+        <div id="quiz-run" hidden></div>
+    </div>
 
-<section id="progress" class="quiz-panel" hidden>
-    <h2>My progress</h2>
-    <div class="grid" id="progress-summary"></div>
-    <h3 style="margin-top:28px">By topic</h3>
-    <div id="progress-topics"></div>
-    <h3 style="margin-top:28px">Worth reviewing</h3>
-    <div class="row" id="progress-review"></div>
-    <p style="margin-top:28px"><button type="button" class="ghost" id="reset-all">Reset all progress</button></p>
+    <div id="results-view" hidden></div>
 </section>
 </main>
 
-<footer>Built by Marcus Heppner &middot; BMIS 235 &middot; Progress is saved in this browser.</footer>
+<footer>Built by Marcus Heppner &middot; BMIS 235 &middot; Results are saved in this browser.</footer>
 
-<script src="scenarios-data.js?v=20"></script>
-<script src="quiz-data.js?v=20"></script>
-<script src="quiz.js?v=20"></script>
+<script src="data.js?v=30"></script>
+<script src="quiz.js?v=30"></script>
 </body>
 </html>

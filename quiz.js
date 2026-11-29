@@ -1,130 +1,143 @@
-/*
-  Author: Marcus Heppner
-  Course: BMIS 235 - Final
-  Quiz page: tabs, two multiple-choice quizzes, and progress (quizzes + scenarios).
-*/
-
-function load(k, f) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : f; } catch (e) { return f; } }
-function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-function esc(s) {
-    return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; });
+/* The Quiz: event first, then the accounts tied to that event. */
+const KEY = "bte-quiz-attempts";
+function load() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
+function save(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function keyOf(entry) { return entry ? entry[0] + "|" + entry[1] : "none"; }
+function entryHtml(entry) {
+    if (!entry) return "<span>No adjusting entry needed</span>";
+    return '<span class="opt-line"><b>Debit</b> ' + entry[0] + '</span><span class="opt-line"><b>Credit</b> ' + entry[1] + "</span>";
 }
 
-const PROGRESS_KEY = "embed-progress";   // shared with the scenarios page
-let progress = load(PROGRESS_KEY, {});
-["sy", "sp", "sc"].forEach(function (k) { progress[k] = progress[k] || {}; });
-function saveProgress() { save(PROGRESS_KEY, progress); }
-
-function guideLink(topic, label) {
-    const t = TOPICS[topic];
-    const href = t.guide ? "index.html#" + t.guide : "index.html#four-ways";
-    return '<a href="' + href + '">' + label + ": " + esc(t.name) + " &rarr;</a>";
+/* The account choices for one event: its own entry, the same accounts reversed,
+   and the entries that the other stories would need. */
+function accountChoices(q, ev) {
+    const list = [ev.entry];
+    if (ev.entry) list.push([ev.entry[1], ev.entry[0]]);
+    q.events.forEach(function (o) { if (o !== ev) list.push(o.entry); });
+    if (ev.entry) list.push(null);
+    const seen = {}, out = [];
+    list.forEach(function (e) { const k = keyOf(e); if (!seen[k] && out.length < 4) { seen[k] = 1; out.push(e); } });
+    return shuffle(out);
 }
 
-// ---- tabs ----
-const TABS = ["syntax", "spot", "progress"];
-const tabs = document.querySelectorAll(".quiz-tabs a");
-function showTab(name) {
-    document.querySelectorAll(".quiz-panel").forEach(function (p) { p.hidden = p.id !== name; });
-    tabs.forEach(function (t) { t.classList.toggle("on", t.dataset.tab === name); });
-    if (name === "progress") renderProgress();
-}
-tabs.forEach(function (t) {
-    t.addEventListener("click", function (e) { e.preventDefault(); showTab(t.dataset.tab); history.replaceState(null, "", "#" + t.dataset.tab); });
-});
+const run = document.getElementById("quiz-run");
+let order = [], qi = 0, answers = [], picked = null, eventOrder = [];
 
-// ---- one multiple-choice card ----
-function card(item, store, n) {
-    const div = document.createElement("div");
-    div.className = "card quiz-card";
-    const looksLikeCode = item.options.some(function (o) { return /[<>="]/.test(o); });
-    div.innerHTML = '<div class="role">Question ' + n + " &middot; " + esc(TOPICS[item.topic].name) + "</div><h3>" + esc(item.q) + "</h3>" +
-        (item.code ? '<pre class="code"><code>' + esc(item.code) + "</code></pre>" : "") +
-        '<div class="options' + (looksLikeCode ? " code-options" : "") + '">' + item.options.map(function (o, i) {
-            return '<button type="button" class="option" data-i="' + i + '">' + esc(o) + "</button>";
-        }).join("") + '</div><p class="quiz-feedback"></p>';
-    const btns = div.querySelectorAll(".option"), fb = div.querySelector(".quiz-feedback");
-    function reveal(chosen) {
-        btns.forEach(function (b, i) {
-            b.disabled = true;
-            if (i === item.answer) b.classList.add("right"); else if (i === chosen) b.classList.add("wrong");
-        });
-        fb.innerHTML = chosen === item.answer ? "&#10003; Correct. " + guideLink(item.topic, "More")
-                                              : "Not quite. " + guideLink(item.topic, "Review");
-    }
-    btns.forEach(function (b, i) {
-        b.addEventListener("click", function () {
-            progress[store][item.id] = { ok: i === item.answer, chosen: i };
-            saveProgress(); reveal(i); updateScores();
-        });
+function start() {
+    order = shuffle(QUIZ); qi = 0; answers = [];
+    document.getElementById("quiz-start").hidden = true;
+    run.hidden = false;
+    showQuestion();
+}
+
+function showQuestion() {
+    const q = order[qi];
+    picked = null;
+    eventOrder = shuffle(q.events);
+    run.innerHTML =
+        '<div class="card quiz-card">' +
+        '<p class="score-line">Situation ' + (qi + 1) + " of " + order.length + "</p>" +
+        '<blockquote>' + q.prompt + "</blockquote>" +
+        '<h3 class="sub">Step 1 &middot; What actually happened?</h3>' +
+        '<div class="options events">' + eventOrder.map(function (e, i) {
+            return '<button type="button" class="option ev" data-i="' + i + '">' + e.text + "</button>"; }).join("") + "</div>" +
+        '<div id="acct-step"></div><div id="feedback"></div></div>';
+    run.querySelectorAll(".ev").forEach(function (b) { b.addEventListener("click", function () { pickEvent(+b.dataset.i); }); });
+}
+
+function pickEvent(i) {
+    picked = eventOrder[i];
+    run.querySelectorAll(".ev").forEach(function (b) { b.classList.toggle("chosen", +b.dataset.i === i); });
+    const choices = accountChoices(order[qi], picked);
+    const step = document.getElementById("acct-step");
+    step.innerHTML = '<h3 class="sub">Step 2 &middot; Which accounts does that story change?</h3>' +
+        '<p class="small-note">These choices come from the event you picked. Change your event above if you want a different story.</p>' +
+        '<div class="options accts">' + choices.map(function (c, k) {
+            return '<button type="button" class="option acct" data-k="' + k + '">' + entryHtml(c) + "</button>"; }).join("") + "</div>";
+    step.querySelectorAll(".acct").forEach(function (b) { b.addEventListener("click", function () { submit(choices[+b.dataset.k], b); }); });
+}
+
+function submit(chosenEntry, btn) {
+    const q = order[qi];
+    const right = q.events.find(function (e) { return e.correct; });
+    const eventOk = picked === right;
+    const acctOk = keyOf(chosenEntry) === keyOf(right.entry);
+    const full = eventOk && acctOk;
+    answers.push({ id: q.id, eventOk: eventOk, full: full });
+
+    run.querySelectorAll(".option").forEach(function (b) { b.disabled = true; });
+    run.querySelectorAll(".ev").forEach(function (b) {
+        const e = eventOrder[+b.dataset.i];
+        if (e === right) b.classList.add("right"); else if (e === picked) b.classList.add("wrong");
     });
-    if (progress[store][item.id]) reveal(progress[store][item.id].chosen);
-    return div;
-}
-function renderList(listId, items, store) {
-    const list = document.getElementById(listId);
-    list.innerHTML = "";
-    items.forEach(function (q, i) { list.appendChild(card(q, store, i + 1)); });
+    btn.classList.add(full ? "right" : "wrong");
+
+    let verdict;
+    if (full) verdict = "<strong>Both right.</strong> You read the story correctly, and the accounts followed from it.";
+    else if (eventOk) verdict = "<strong>Right story, wrong accounts.</strong> You saw what happened. Now connect it: what does the company own or owe because of it?";
+    else if (keyOf(chosenEntry) === keyOf(picked.entry)) verdict = "<strong>Wrong story.</strong> Your accounts do match the story you picked, but that isn't what happened. This is the gap the quiz is built to catch: the accounts depend on reading the event correctly.";
+    else verdict = "<strong>Wrong story.</strong> Start from what actually happened, then ask which clock (cash or work/use) moved first.";
+
+    document.getElementById("feedback").innerHTML =
+        '<div class="plain quiz-feedback ' + (full ? "good" : "bad") + '">' + verdict +
+        '<p><b>What happened:</b> ' + right.text + "</p>" +
+        '<p><b>The entry:</b> ' + (right.entry ? "Debit " + right.entry[0] + ", Credit " + right.entry[1] : "No adjusting entry needed") + "</p>" +
+        "<p>" + q.explain + "</p></div>" +
+        '<div class="row"><button type="button" id="next" style="margin-left:auto">' + (qi + 1 < order.length ? "Next situation &rarr;" : "See my score &rarr;") + "</button></div>";
+    document.getElementById("next").addEventListener("click", function () {
+        qi++;
+        if (qi < order.length) { showQuestion(); run.scrollIntoView({ behavior: "smooth" }); } else finish();
+    });
 }
 
-function tally(store, items) {
-    const done = items.filter(function (q) { return progress[store][q.id]; });
-    return { done: done.length, right: done.filter(function (q) { return progress[store][q.id].ok; }).length, total: items.length };
+function finish() {
+    const full = answers.filter(function (a) { return a.full; }).length;
+    const ev = answers.filter(function (a) { return a.eventOk; }).length;
+    const attempts = load();
+    attempts.push({ when: new Date().toISOString(), full: full, events: ev, total: answers.length,
+        missed: answers.filter(function (a) { return !a.full; }).map(function (a) { return a.id; }) });
+    save(attempts);
+    const missed = answers.filter(function (a) { return !a.full; }).map(function (a) { return QUIZ.find(function (q) { return q.id === a.id; }); });
+    run.innerHTML = '<div class="card">' +
+        '<p class="score-line">Attempt ' + attempts.length + " saved</p>" +
+        '<h3>' + full + " of " + answers.length + " fully right</h3>" +
+        "<p>You read the business event correctly on <strong>" + ev + " of " + answers.length + "</strong> situations.</p>" +
+        (missed.length ? '<h3 class="sub">Worth another look</h3><ul class="notice-list">' + missed.map(function (q) {
+            return "<li>" + q.prompt + "<br><small>" + q.explain + "</small></li>"; }).join("") + "</ul>" : "<p>No misses this time.</p>") +
+        '<div class="row"><button type="button" id="again">Take it again (new order)</button>' +
+        '<a class="ghost-link" href="stories.html" style="margin-left:auto">Review the Stories &rarr;</a></div></div>';
+    document.getElementById("again").addEventListener("click", start);
 }
-function updateScores() {
-    const a = tally("sy", SYNTAX), b = tally("sp", SPOT);
-    document.getElementById("sy-score").textContent = a.right + " correct out of " + a.done + " answered (" + a.total + " questions)";
-    document.getElementById("sp-score").textContent = b.right + " correct out of " + b.done + " answered (" + b.total + " questions)";
+
+function showResults() {
+    const attempts = load();
+    const view = document.getElementById("results-view");
+    if (!attempts.length) { view.innerHTML = '<div class="card"><p>No attempts yet. Take the quiz and your scores will show up here.</p></div>'; return; }
+    view.innerHTML = '<div class="card"><h3>My attempts</h3>' +
+        '<table class="entry results"><thead><tr><th>#</th><th>Date</th><th>Fully right</th><th>Event right</th></tr></thead><tbody>' +
+        attempts.map(function (a, i) {
+            const d = new Date(a.when);
+            return "<tr><td>" + (i + 1) + "</td><td>" + d.toLocaleDateString() + " " + d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) +
+                "</td><td>" + a.full + " / " + a.total + "</td><td>" + a.events + " / " + a.total + "</td></tr>";
+        }).join("") + "</tbody></table>" +
+        '<p class="small-note">Saved only in this browser. Useful for the "Did it work?" section: compare your first attempt with later ones.</p>' +
+        '<button type="button" class="ghost" id="clear">Clear my results</button></div>';
+    document.getElementById("clear").addEventListener("click", function () {
+        if (window.confirm("Delete all saved quiz attempts?")) { save([]); showResults(); }
+    });
 }
-document.getElementById("sy-reset").addEventListener("click", function () { progress.sy = {}; saveProgress(); renderList("sy-list", SYNTAX, "sy"); updateScores(); });
-document.getElementById("sp-reset").addEventListener("click", function () { progress.sp = {}; saveProgress(); renderList("sp-list", SPOT, "sp"); updateScores(); });
 
-// ---- progress ----
-function renderProgress() {
-    const a = tally("sy", SYNTAX), b = tally("sp", SPOT);
-    const fixed = SCENARIOS.filter(function (s) { return progress.sc[s.id]; }).length;
-    document.getElementById("progress-summary").innerHTML =
-        '<div class="card"><div class="role">Correct syntax</div><h3>' + a.right + " / " + a.total + "</h3></div>" +
-        '<div class="card"><div class="role">Spot the error</div><h3>' + b.right + " / " + b.total + "</h3></div>" +
-        '<div class="card"><div class="role">Scenarios fixed</div><h3>' + fixed + " / " + SCENARIOS.length + "</h3></div>";
-
-    const by = {};
-    function add(items, store) {
-        items.forEach(function (q) {
-            const r = progress[store][q.id];
-            if (!r) return;
-            by[q.topic] = by[q.topic] || { right: 0, done: 0 };
-            by[q.topic].done++; if (r.ok) by[q.topic].right++;
-        });
-    }
-    add(SYNTAX, "sy"); add(SPOT, "sp");
-    const names = Object.keys(by).sort(function (x, y) { return by[x].right / by[x].done - by[y].right / by[y].done; });
-    document.getElementById("progress-topics").innerHTML = names.length ? names.map(function (t) {
-        const pct = Math.round(by[t].right / by[t].done * 100);
-        return '<div class="bar"><span>' + esc(TOPICS[t].name) + '</span><span class="fill" style="width:' + (pct * 2) + 'px"></span><span>' +
-               by[t].right + "/" + by[t].done + "</span></div>";
-    }).join("") : '<p class="note-tip">Answer some questions to see your topics.</p>';
-
-    const review = names.filter(function (t) { return by[t].right / by[t].done < 0.75; });
-    SCENARIOS.forEach(function (s) { if (!progress.sc[s.id] && review.indexOf("sc:" + s.id) === -1) review.push("sc:" + s.id); });
-    document.getElementById("progress-review").innerHTML = review.length ? review.map(function (r) {
-        if (r.indexOf("sc:") === 0) {
-            const s = SCENARIOS.find(function (x) { return x.id === r.slice(3); });
-            return '<a class="chip" href="scenarios.html">Scenario: ' + esc(s.title) + "</a>";
-        }
-        const t = TOPICS[r];
-        return '<a class="chip" href="' + (t.guide ? "index.html#" + t.guide : "index.html#four-ways") + '">Guide: ' + esc(t.name) + "</a>";
-    }).join("") : '<p class="note-tip">Nothing flagged. Nice work.</p>';
+function tab(which) {
+    document.getElementById("tab-quiz").classList.toggle("on", which === "quiz");
+    document.getElementById("tab-results").classList.toggle("on", which === "results");
+    document.getElementById("quiz-view").hidden = which !== "quiz";
+    document.getElementById("results-view").hidden = which !== "results";
+    if (which === "results") showResults();
 }
-document.getElementById("reset-all").addEventListener("click", function () {
-    if (!window.confirm("Reset all quiz and scenario progress?")) return;
-    progress = { sy: {}, sp: {}, sc: {} }; saveProgress();
-    renderList("sy-list", SYNTAX, "sy"); renderList("sp-list", SPOT, "sp"); updateScores(); renderProgress();
-});
 
-// ---- start ----
-renderList("sy-list", SYNTAX, "sy");
-renderList("sp-list", SPOT, "sp");
-updateScores();
-const start = (location.hash || "").slice(1);
-showTab(TABS.indexOf(start) !== -1 ? start : "syntax");
+document.getElementById("q-total").textContent = QUIZ.length;
+document.getElementById("start").addEventListener("click", start);
+document.getElementById("tab-quiz").addEventListener("click", function (e) { e.preventDefault(); tab("quiz"); });
+document.getElementById("tab-results").addEventListener("click", function (e) { e.preventDefault(); tab("results"); });
+if (location.hash === "#results") tab("results");
