@@ -22,11 +22,12 @@ function accountChoices(q, ev) {
 }
 
 const run = document.getElementById("quiz-run");
-let order = [], qi = 0, answers = [], picked = null, eventOrder = [], startedAt = 0;
+let quizNo = 1, order = [], qi = 0, answers = [], picked = null, eventOrder = [], startedAt = 0;
 function clock(secs) { if (secs == null) return "—"; const m = Math.floor(secs / 60), s2 = secs % 60; return m + ":" + (s2 < 10 ? "0" : "") + s2; }
 
-function start() {
-    order = shuffle(QUIZ); qi = 0; answers = []; startedAt = Date.now();
+function start(n) {
+    if (n) quizNo = n;
+    order = shuffle(QUIZZES[quizNo - 1]); qi = 0; answers = []; startedAt = Date.now();
     document.getElementById("quiz-start").hidden = true;
     run.hidden = false;
     showQuestion();
@@ -97,19 +98,20 @@ function finish() {
     const ev = answers.filter(function (a) { return a.eventOk; }).length;
     const secs = Math.round((Date.now() - startedAt) / 1000);
     const attempts = load();
-    attempts.push({ when: new Date().toISOString(), secs: secs, full: full, events: ev, total: answers.length,
+    attempts.push({ quiz: quizNo, when: new Date().toISOString(), secs: secs, full: full, events: ev, total: answers.length,
         missed: answers.filter(function (a) { return !a.full; }).map(function (a) { return a.id; }) });
     save(attempts);
-    const missed = answers.filter(function (a) { return !a.full; }).map(function (a) { return QUIZ.find(function (q) { return q.id === a.id; }); });
+    const missed = answers.filter(function (a) { return !a.full; }).map(function (a) { return order.find(function (q) { return q.id === a.id; }); });
     run.innerHTML = '<div class="card">' +
-        '<p class="score-line">Attempt ' + attempts.length + " saved</p>" +
+        '<p class="score-line">Practice quiz ' + quizNo + " &middot; attempt saved</p>" +
         '<h3>' + full + " of " + answers.length + " fully right</h3>" +
         "<p>You read the business event correctly on <strong>" + ev + " of " + answers.length + "</strong> situations, in <strong>" + clock(secs) + "</strong> (minutes:seconds).</p>" +
         (missed.length ? '<h3 class="sub">Worth another look</h3><ul class="notice-list">' + missed.map(function (q) {
             return "<li>" + q.prompt + "<br><small>" + q.explain + "</small></li>"; }).join("") + "</ul>" : "<p>No misses this time.</p>") +
-        '<div class="row"><button type="button" id="again">Take it again (new order)</button>' +
+        '<div class="row"><button type="button" id="again">Retake quiz ' + quizNo + ' (new order)</button><button type="button" class="ghost" id="pick-other">Pick another quiz</button>' +
         '<a class="ghost-link" href="stories.html" style="margin-left:auto">Review the Stories &rarr;</a></div></div>';
-    document.getElementById("again").addEventListener("click", start);
+    document.getElementById("again").addEventListener("click", function () { start(quizNo); });
+    document.getElementById("pick-other").addEventListener("click", showPicker);
 }
 
 function showResults() {
@@ -117,10 +119,10 @@ function showResults() {
     const view = document.getElementById("results-view");
     if (!attempts.length) { view.innerHTML = '<div class="card"><p>No attempts yet. Take the quiz and your scores will show up here.</p></div>'; return; }
     view.innerHTML = '<div class="card"><h3>My attempts</h3>' +
-        '<table class="entry results"><thead><tr><th>#</th><th>Date</th><th>Fully right</th><th>Event right</th><th>Time</th></tr></thead><tbody>' +
+        '<table class="entry results"><thead><tr><th>#</th><th>Quiz</th><th>Date</th><th>Fully right</th><th>Event right</th><th>Time</th></tr></thead><tbody>' +
         attempts.map(function (a, i) {
             const d = new Date(a.when);
-            return "<tr><td>" + (i + 1) + "</td><td>" + d.toLocaleDateString() + " " + d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) +
+            return "<tr><td>" + (i + 1) + "</td><td>" + (a.quiz || 1) + "</td><td>" + d.toLocaleDateString() + " " + d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) +
                 "</td><td>" + a.full + " / " + a.total + "</td><td>" + a.events + " / " + a.total + "</td><td>" + clock(a.secs) + "</td></tr>";
         }).join("") + "</tbody></table>" +
         '<p class="small-note">Saved only in this browser. Useful for the "Did it work?" section: compare your first attempt with later ones. Time runs from Start to your last answer (minutes:seconds).</p>' +
@@ -135,11 +137,24 @@ function tab(which) {
     document.getElementById("tab-results").classList.toggle("on", which === "results");
     document.getElementById("quiz-view").hidden = which !== "quiz";
     document.getElementById("results-view").hidden = which !== "results";
-    if (which === "results") showResults();
+    if (which === "results") showResults(); else if (run.hidden) showPicker();
 }
 
-document.getElementById("q-total").textContent = QUIZ.length;
-document.getElementById("start").addEventListener("click", start);
+function showPicker() {
+    const attempts = load();
+    run.hidden = true; run.innerHTML = "";
+    document.getElementById("quiz-start").hidden = false;
+    document.getElementById("quiz-picks").innerHTML = QUIZZES.map(function (qz, i) {
+        const n = i + 1;
+        const mine = attempts.filter(function (a) { return (a.quiz || 1) === n; });
+        const best = mine.length ? Math.max.apply(null, mine.map(function (a) { return a.full; })) : null;
+        return '<button type="button" class="quiz-pick' + (mine.length ? " taken" : "") + '" data-n="' + n + '">' +
+            '<strong>Practice quiz ' + n + '</strong><span>' + qz.length + ' situations</span>' +
+            '<span class="pick-count">' + (mine.length ? "Taken " + mine.length + (mine.length === 1 ? " time" : " times") + " &middot; best " + best + "/" + qz.length : "Not taken yet") + "</span></button>";
+    }).join("");
+    document.querySelectorAll(".quiz-pick").forEach(function (b) { b.addEventListener("click", function () { start(+b.dataset.n); }); });
+}
+showPicker();
 document.getElementById("tab-quiz").addEventListener("click", function (e) { e.preventDefault(); tab("quiz"); });
 document.getElementById("tab-results").addEventListener("click", function (e) { e.preventDefault(); tab("results"); });
 if (location.hash === "#results") tab("results");

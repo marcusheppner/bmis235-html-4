@@ -17,7 +17,7 @@ Path 2: Full build
 ## My tools
 - `timeline.html` + `timeline.js`: **The Timeline.** Each accrual and deferral on a timeline showing when cash moves, when the work or use happens, the journal entry at each point, and the account balances.
 - `stories.html` + `stories.js`: **The Stories.** A one-sentence situation, then click through the business event, which clock moved first, what the company owns or owes, the accounts that change and why, and the entry.
-- `quiz.html` + `quiz.js`: **The Quiz.** New situations. Pick the business event first, and then the accounts for that event open up. Credit only when both are right. Results are saved so I can compare attempts.
+- `quiz.html` + `quiz.js`: **The Quiz.** Four practice quizzes of 10 new situations each, so answers can't be memorized. Pick the business event first, and then the accounts for that event open up. Credit only when both are right. Results (quiz number, score, event score and time) are saved so I can compare attempts.
 - `data.js`: all adjustments, stories and quiz questions. Account names follow my textbook, Phillips, *Fundamentals of Financial Accounting*.
 - `index.html`: home page (problem, tools, Did it work?). `styles.css`: Gonzaga navy and red style.
 

@@ -382,3 +382,255 @@ const QUIZ = [
     ],
     explain: "Oakridge is the landlord, so rent is revenue for it. The tenant paid first and December's month has been provided, so Deferred Revenue goes down and Rent Revenue goes up by $1,500." }
 ];
+
+/* ---------- MORE PRACTICE QUIZZES (same format as QUIZ above) ---------- */
+const QUIZ_2 = [
+  { id: "q2-ads",
+    prompt: "On Nov 1, Sunrise Salon paid $900 for three months of online ads (November–January). It's now Dec 31.",
+    events: [
+      { text: "Two of the three months of ads it paid for in advance have now run.", entry: ["Advertising Expense", "Prepaid Advertising"], correct: true },
+      { text: "Sunrise owes the ad company for ads that already ran.", entry: ["Advertising Expense", "Advertising Payable"] },
+      { text: "Sunrise paid for the ads this year, so the whole $900 is this year's expense.", entry: ["Advertising Expense", "Cash"] }
+    ],
+    explain: "Paid first, used over time: a deferral. Two of three months ($600) have been used, so Advertising Expense goes up and Prepaid Advertising goes down. $300 stays prepaid for January." },
+  { id: "q2-cooks",
+    prompt: "Copper Kettle's cooks earn $1,200 for a five-day week, paid every Friday. Dec 31 is a Wednesday, and they worked Monday through Wednesday.",
+    events: [
+      { text: "The cooks worked three days in December and haven't been paid for them yet.", entry: ["Salaries and Wages Expense", "Salaries and Wages Payable"], correct: true },
+      { text: "Wages are only recorded on payday, so there's nothing to do until Friday.", entry: null },
+      { text: "The cooks were paid ahead for the whole week.", entry: ["Prepaid Wages", "Cash"] }
+    ],
+    explain: "Work first, cash later: an accrual. Three of five days were worked in December (3/5 × $1,200 = $720), so that cost belongs in December and is owed until Friday." },
+  { id: "q2-magazine",
+    prompt: "On Oct 1, River Press collected $2,400 for one-year magazine subscriptions. It's now Dec 31.",
+    events: [
+      { text: "Three of the twelve months of magazines customers paid for have now been delivered.", entry: ["Deferred Revenue", "Subscription Revenue"], correct: true },
+      { text: "Subscribers still owe River Press for magazines already delivered.", entry: ["Accounts Receivable", "Subscription Revenue"] },
+      { text: "River Press collected the cash, so the full $2,400 is revenue.", entry: ["Cash", "Subscription Revenue"] }
+    ],
+    explain: "Cash first, delivery later: a deferral. Three months ($600) were delivered, so River Press owes less (Deferred Revenue down) and earned revenue (Subscription Revenue up)." },
+  { id: "q2-daycare",
+    prompt: "Bright Kids Daycare's Supplies account shows $1,300. A Dec 31 count finds $500 of supplies left.",
+    events: [
+      { text: "$800 of supplies were used up during the period.", entry: ["Supplies Expense", "Supplies"], correct: true },
+      { text: "$500 of supplies were used up during the period.", entry: ["Supplies Expense", "Supplies"] },
+      { text: "Bright Kids still owes its supplier $800.", entry: ["Supplies", "Accounts Payable"] }
+    ],
+    explain: "The count shows what's left ($500), so what was used is $1,300 − $500 = $800. Notice the second choice uses the same accounts with the wrong story, which is why the story has to come first." },
+  { id: "q2-van",
+    prompt: "Peak Delivery bought a $40,000 van two years ago. It has a 5-year life and no residual value. Last year's depreciation was recorded. It's now Dec 31.",
+    events: [
+      { text: "Another year of the van's usefulness was used up to earn this year's revenue.", entry: ["Depreciation Expense", "Accumulated Depreciation"], correct: true },
+      { text: "Depreciation was already recorded last year, so nothing is needed this year.", entry: null },
+      { text: "The van is worth less now, so the Vehicles account goes down.", entry: ["Depreciation Expense", "Vehicles"] }
+    ],
+    explain: "Depreciation is recorded every year the asset is used ($40,000 ÷ 5 = $8,000). Vehicles keeps its cost, and Accumulated Depreciation grows to $16,000." },
+  { id: "q2-sushi",
+    prompt: "On Nov 1, Blue Fin Sushi borrowed $15,000 on a 6-month note at 8%. Interest is due when the note is repaid. It's now Dec 31.",
+    events: [
+      { text: "Two months of interest have built up on the borrowed money and haven't been paid.", entry: ["Interest Expense", "Interest Payable"], correct: true },
+      { text: "The interest gets added to the amount of the note.", entry: ["Interest Expense", "Note Payable"] },
+      { text: "No interest is owed until the note is repaid.", entry: null }
+    ],
+    explain: "Using money over time costs interest: an accrual. $15,000 × 8% × 2/12 = $200. The note stays at $15,000, and the interest is a separate amount owed in Interest Payable." },
+  { id: "q2-taxprep",
+    prompt: "By Dec 31, Ridge Accounting has finished $2,200 of tax-prep work for clients in December. It hasn't billed them yet.",
+    events: [
+      { text: "Ridge did the work in December, and the clients will pay later.", entry: ["Accounts Receivable", "Service Revenue"], correct: true },
+      { text: "The clients paid in advance for the work.", entry: ["Deferred Revenue", "Service Revenue"] },
+      { text: "Ridge collected its fees for the work.", entry: ["Cash", "Service Revenue"] }
+    ],
+    explain: "Work first, cash later: an accrual. Revenue is earned when the work is done, so record it in December along with the right to collect." },
+  { id: "q2-skitrip",
+    prompt: "On Dec 28, Glacier Tours collected $3,600 for a ski trip that runs Jan 10–14. It's now Dec 31.",
+    events: [
+      { text: "Glacier has the cash but hasn't run the trip, so none of the revenue is earned yet.", entry: null, correct: true },
+      { text: "A few days have passed since the sale, so some revenue is earned.", entry: ["Deferred Revenue", "Service Revenue"] },
+      { text: "Collecting the cash earned the revenue.", entry: ["Cash", "Service Revenue"] }
+    ],
+    explain: "Revenue is earned when the trip happens in January. The $3,600 stays in Deferred Revenue, so no adjusting entry is needed on Dec 31." },
+  { id: "q2-electric",
+    prompt: "Westside Diner used $640 of electricity in December. The bill arrives Jan 10.",
+    events: [
+      { text: "The diner used electricity in December that it hasn't paid for.", entry: ["Utilities Expense", "Utilities Payable"], correct: true },
+      { text: "There's no expense until the bill arrives.", entry: null },
+      { text: "The diner paid for its electricity in advance.", entry: ["Prepaid Utilities", "Cash"] }
+    ],
+    explain: "Use first, cash later: an accrual. December's electricity helped earn December's revenue, so it's a December expense, and the diner owes $640." },
+  { id: "q2-plaza",
+    prompt: "Maple Plaza's tenant hasn't paid December's $2,000 rent, which was due Dec 1. It's now Dec 31.",
+    events: [
+      { text: "Maple Plaza provided December's space and hasn't collected the rent yet.", entry: ["Rent Receivable", "Rent Revenue"], correct: true },
+      { text: "The tenant paid December's rent in advance.", entry: ["Deferred Revenue", "Rent Revenue"] },
+      { text: "Maple Plaza owes rent for its own space.", entry: ["Rent Expense", "Rent Payable"] }
+    ],
+    explain: "Maple Plaza is the landlord, so rent is revenue for it. It provided the space first and the cash comes later: an accrual. Rent Receivable and Rent Revenue go up by $2,000." }
+];
+
+const QUIZ_3 = [
+  { id: "q3-movers",
+    prompt: "On Jul 1, Cedar Movers paid $4,800 for a two-year insurance policy. It's now Dec 31.",
+    events: [
+      { text: "Six of the 24 months of coverage it paid for in advance have been used up.", entry: ["Insurance Expense", "Prepaid Insurance"], correct: true },
+      { text: "The policy runs two years, so nothing is used up until it ends.", entry: null },
+      { text: "Cedar owes its insurer for coverage it hasn't paid for.", entry: ["Insurance Expense", "Insurance Payable"] }
+    ],
+    explain: "Coverage is used a little every month ($4,800 ÷ 24 = $200). Six months = $1,200 moves from Prepaid Insurance to Insurance Expense." },
+  { id: "q3-florist-tax",
+    prompt: "Lakeview Florists owes $2,700 of income tax on this year's profit. It's due April 15.",
+    events: [
+      { text: "This year's profit created a tax bill that hasn't been paid yet.", entry: ["Income Tax Expense", "Income Tax Payable"], correct: true },
+      { text: "The tax is paid next year, so it's next year's expense.", entry: null },
+      { text: "Lakeview pays its tax now, so the payment is this year's expense.", entry: ["Income Tax Expense", "Cash"] }
+    ],
+    explain: "The tax comes from this year's profit, so it's this year's expense even though cash moves in April: an accrual." },
+  { id: "q3-giftcards",
+    prompt: "In December, Bean There Café sold $1,000 of gift cards and recorded them as Deferred Revenue. By Dec 31, customers had used $300 of the cards to buy coffee, and the café hasn't recorded that yet.",
+    events: [
+      { text: "The café served $300 of coffee that customers had paid for ahead of time.", entry: ["Deferred Revenue", "Sales Revenue"], correct: true },
+      { text: "Selling the gift cards earned the revenue.", entry: ["Cash", "Sales Revenue"] },
+      { text: "Customers owe the café for $300 of coffee.", entry: ["Accounts Receivable", "Sales Revenue"] }
+    ],
+    explain: "Cash first (the card), coffee later: a deferral. The $300 of coffee served is earned, so Deferred Revenue goes down and Sales Revenue goes up. The other $700 is still owed to card holders." },
+  { id: "q3-note",
+    prompt: "On Dec 1, Aspen Supply accepted a $6,000, three-month note from a customer at 10%. Interest is collected when the note is due. It's now Dec 31.",
+    events: [
+      { text: "Aspen earned one month of interest that it hasn't collected yet.", entry: ["Interest Receivable", "Interest Revenue"], correct: true },
+      { text: "Aspen owes interest on money it borrowed.", entry: ["Interest Expense", "Interest Payable"] },
+      { text: "The note's balance grows by the interest earned.", entry: ["Note Receivable", "Interest Revenue"] }
+    ],
+    explain: "Aspen is the lender, so interest is revenue. $6,000 × 10% × 1/12 = $50 earned in December and collected later: an accrual. The note stays at $6,000." },
+  { id: "q3-rowers",
+    prompt: "Summit Fitness bought $18,000 of rowing machines on Oct 1. They should last 5 years with no residual value. It's now Dec 31.",
+    events: [
+      { text: "Three months of the machines' usefulness were used up this year.", entry: ["Depreciation Expense", "Accumulated Depreciation"], correct: true },
+      { text: "Depreciation starts with the first full year, so nothing is needed yet.", entry: null },
+      { text: "The machines lost value, so the Equipment account goes down.", entry: ["Depreciation Expense", "Equipment"] }
+    ],
+    explain: "The machines helped earn revenue for three months this year. $18,000 ÷ 5 = $3,600 per year, and 3/12 of that is $900 of depreciation." },
+  { id: "q3-pixel",
+    prompt: "Pixel Studio rents its office for $1,500 a month, paid on the 5th of the following month. It's now Dec 31.",
+    events: [
+      { text: "Pixel used December's office space and hasn't paid for it yet.", entry: ["Rent Expense", "Rent Payable"], correct: true },
+      { text: "Pixel paid December's rent in advance.", entry: ["Rent Expense", "Prepaid Rent"] },
+      { text: "Rent isn't an expense until it's paid on Jan 5.", entry: null }
+    ],
+    explain: "Use first, cash later: an accrual. December's space is a December cost, and Pixel owes $1,500 until Jan 5." },
+  { id: "q3-project",
+    prompt: "On Dec 1, Northstar Consulting received $5,000 for a project. By Dec 31 it has completed 40% of the work.",
+    events: [
+      { text: "Northstar has done 40% of work the client already paid for.", entry: ["Deferred Revenue", "Service Revenue"], correct: true },
+      { text: "The client owes Northstar for work already done.", entry: ["Accounts Receivable", "Service Revenue"] },
+      { text: "Revenue isn't earned until the whole project is finished.", entry: null }
+    ],
+    explain: "Cash first, work later: a deferral. Revenue is earned as the work is done, so 40% × $5,000 = $2,000 moves from Deferred Revenue to Service Revenue." },
+  { id: "q3-mowing",
+    prompt: "Evergreen Lawn Care mowed lawns for $800 between Dec 20 and Dec 31. Customers are billed monthly on Jan 1.",
+    events: [
+      { text: "Evergreen did the mowing in December, and customers will pay later.", entry: ["Accounts Receivable", "Service Revenue"], correct: true },
+      { text: "Customers paid for the mowing in advance.", entry: ["Deferred Revenue", "Service Revenue"] },
+      { text: "Revenue waits until the Jan 1 bill.", entry: null }
+    ],
+    explain: "Work first, cash later: an accrual. The $800 was earned in December, so record it in December along with the right to collect." },
+  { id: "q3-willow",
+    prompt: "On Dec 31, Willow Bakery paid $3,000 for January's rent and recorded it as Prepaid Rent.",
+    events: [
+      { text: "Willow paid ahead for January, and none of that space has been used yet.", entry: null, correct: true },
+      { text: "Part of the rent was used up on Dec 31.", entry: ["Rent Expense", "Prepaid Rent"] },
+      { text: "Willow owes December's rent.", entry: ["Rent Expense", "Rent Payable"] }
+    ],
+    explain: "Nothing has been used yet, so the $3,000 correctly sits in Prepaid Rent. No adjusting entry is needed until January's space is used." },
+  { id: "q3-welding",
+    prompt: "Torch Welding's Supplies account shows $2,000. A Dec 31 count shows $2,000 of supplies on hand.",
+    events: [
+      { text: "The books already match what's on the shelf, so nothing was left unrecorded.", entry: null, correct: true },
+      { text: "All $2,000 of supplies were used up.", entry: ["Supplies Expense", "Supplies"] },
+      { text: "Torch still owes its supplier for the supplies.", entry: ["Supplies", "Accounts Payable"] }
+    ],
+    explain: "Supplies on hand ($2,000) equals the account balance, so none needs to be moved to Supplies Expense. Always compare the count with the books before adjusting." }
+];
+
+const QUIZ_4 = [
+  { id: "q4-marina",
+    prompt: "On Apr 1, Bayside Marina borrowed $20,000 for two years at 9%. Interest is paid every Mar 31. It's now Dec 31.",
+    events: [
+      { text: "Nine months of interest have built up since April 1 and haven't been paid.", entry: ["Interest Expense", "Interest Payable"], correct: true },
+      { text: "Interest isn't owed until it's paid on Mar 31.", entry: null },
+      { text: "The interest gets added to the note.", entry: ["Interest Expense", "Note Payable"] }
+    ],
+    explain: "Using the money for nine months cost $20,000 × 9% × 9/12 = $1,350. That's this year's expense, owed until Mar 31: an accrual." },
+  { id: "q4-season",
+    prompt: "In August, the Riverside Hawks sold $50,000 of season tickets for 10 home games. By Dec 31, 4 games have been played.",
+    events: [
+      { text: "Four of the ten games fans paid for in advance have now been played.", entry: ["Deferred Revenue", "Ticket Revenue"], correct: true },
+      { text: "Selling the season tickets earned all the revenue.", entry: ["Cash", "Ticket Revenue"] },
+      { text: "Fans still owe for games already played.", entry: ["Accounts Receivable", "Ticket Revenue"] }
+    ],
+    explain: "Cash first, games later: a deferral. Each game earns $5,000, so 4 games = $20,000 moves from Deferred Revenue to Ticket Revenue." },
+  { id: "q4-software",
+    prompt: "On Sep 1, Quill Design paid $1,200 for a 12-month software license. It's now Dec 31.",
+    events: [
+      { text: "Four of the twelve months of software it paid for in advance have been used.", entry: ["Software Expense", "Prepaid Software"], correct: true },
+      { text: "Quill owes the software company for months already used.", entry: ["Software Expense", "Accounts Payable"] },
+      { text: "The whole license is this year's expense because it was paid this year.", entry: ["Software Expense", "Cash"] }
+    ],
+    explain: "Paid first, used over time: a deferral. September through December is 4 months × $100 = $400 used. $800 stays prepaid." },
+  { id: "q4-crew",
+    prompt: "Fern Landscaping's crew earned $2,100 working Dec 28–31. Payday is Jan 7.",
+    events: [
+      { text: "The crew did the work in December and hasn't been paid.", entry: ["Salaries and Wages Expense", "Salaries and Wages Payable"], correct: true },
+      { text: "Nothing has happened, because no cash has moved.", entry: null },
+      { text: "Fern paid the crew in advance for January.", entry: ["Prepaid Wages", "Cash"] }
+    ],
+    explain: "Work first, cash later: an accrual. December's work is a December expense, owed until Jan 7." },
+  { id: "q4-property",
+    prompt: "Granite Hall owes $3,000 of property tax for this year. It will be billed and paid next February.",
+    events: [
+      { text: "This year's property tax is a cost of this year that hasn't been paid.", entry: ["Property Tax Expense", "Property Tax Payable"], correct: true },
+      { text: "Tax isn't an expense until it's billed.", entry: null },
+      { text: "Granite Hall prepaid next year's property tax.", entry: ["Prepaid Property Tax", "Cash"] }
+    ],
+    explain: "The tax is for this year, so it's this year's expense even though cash moves in February: an accrual." },
+  { id: "q4-clinic",
+    prompt: "Elm Street Clinic owns a $300,000 building with a 30-year life and no residual value. It's now Dec 31.",
+    events: [
+      { text: "Another year of the building's usefulness was used up to run the clinic.", entry: ["Depreciation Expense", "Accumulated Depreciation"], correct: true },
+      { text: "Buildings usually go up in value, so there's no depreciation.", entry: null },
+      { text: "The building is worth less, so the Buildings account goes down.", entry: ["Depreciation Expense", "Buildings"] }
+    ],
+    explain: "Depreciation spreads cost over the years an asset is used, whatever its market value does. $300,000 ÷ 30 = $10,000 per year." },
+  { id: "q4-realty",
+    prompt: "Harbor Realty earned a $4,000 commission on a home sale that closed Dec 30. The commission check arrives Jan 8.",
+    events: [
+      { text: "Harbor earned the commission in December and will collect it later.", entry: ["Accounts Receivable", "Commission Revenue"], correct: true },
+      { text: "Revenue waits until the check arrives.", entry: null },
+      { text: "The commission was paid to Harbor in advance.", entry: ["Deferred Revenue", "Commission Revenue"] }
+    ],
+    explain: "Work first, cash later: an accrual. The sale closed in December, so the commission was earned then." },
+  { id: "q4-bakery",
+    prompt: "Summit Bakery's Supplies account shows $700. A Dec 31 count shows $150 left.",
+    events: [
+      { text: "$550 of supplies were used up during the period.", entry: ["Supplies Expense", "Supplies"], correct: true },
+      { text: "$150 of supplies were used up during the period.", entry: ["Supplies Expense", "Supplies"] },
+      { text: "Summit bought $150 of supplies on Dec 31.", entry: ["Supplies", "Cash"] }
+    ],
+    explain: "What's left is $150, so what was used is $700 − $150 = $550. The same accounts with the wrong story still miss." },
+  { id: "q4-storage",
+    prompt: "On Nov 1, Pine Ridge Storage collected $1,800 from a customer for six months of storage. It's now Dec 31.",
+    events: [
+      { text: "Two of the six months of storage the customer paid for have been provided.", entry: ["Deferred Revenue", "Service Revenue"], correct: true },
+      { text: "Pine Ridge prepaid rent for its own storage space.", entry: ["Rent Expense", "Prepaid Rent"] },
+      { text: "The customer still owes for storage already provided.", entry: ["Accounts Receivable", "Service Revenue"] }
+    ],
+    explain: "Pine Ridge received cash first and provides storage over time: a deferral. Two months = $600 earned, so Deferred Revenue goes down and Service Revenue goes up." },
+  { id: "q4-radio",
+    prompt: "Nova Gym ran $500 of radio ads in December. The station will bill Nova in January.",
+    events: [
+      { text: "The ads ran in December, and Nova hasn't paid for them yet.", entry: ["Advertising Expense", "Advertising Payable"], correct: true },
+      { text: "There's no expense until the bill arrives.", entry: null },
+      { text: "Nova paid for the ads in advance.", entry: ["Prepaid Advertising", "Cash"] }
+    ],
+    explain: "Use first, cash later: an accrual. The ads helped December's business, so they're a December expense, owed until paid." }
+];
+
+const QUIZZES = [QUIZ, QUIZ_2, QUIZ_3, QUIZ_4];

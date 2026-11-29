@@ -767,3 +767,12 @@ table.entry.results td:first-child { padding-left: 8px; }
 .problem { margin-bottom: 36px; }
 main.main-top { padding-bottom: 0; }
 main.main-top + header.hero { margin-top: 0; }
+/* Quiz picker */
+.quiz-picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr)); gap: 12px; margin-top: 8px; }
+.quiz-pick { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-left: 4px solid var(--plum); padding: 14px 16px; }
+.quiz-pick:hover { background: #eef2f8; color: var(--ink); }
+.quiz-pick strong { font-family: var(--display); color: var(--plum); font-size: 18px; }
+.quiz-pick span { font-family: var(--sans); font-size: 13px; color: var(--muted); }
+.quiz-pick .pick-count { color: var(--gold); font-weight: 700; }
+.quiz-pick.taken { border-left-color: #2f6f4f; }
+.quiz-pick.taken .pick-count { color: #2f6f4f; }
