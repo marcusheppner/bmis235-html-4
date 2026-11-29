@@ -22,10 +22,11 @@ function accountChoices(q, ev) {
 }
 
 const run = document.getElementById("quiz-run");
-let order = [], qi = 0, answers = [], picked = null, eventOrder = [];
+let order = [], qi = 0, answers = [], picked = null, eventOrder = [], startedAt = 0;
+function clock(secs) { if (secs == null) return "—"; const m = Math.floor(secs / 60), s2 = secs % 60; return m + ":" + (s2 < 10 ? "0" : "") + s2; }
 
 function start() {
-    order = shuffle(QUIZ); qi = 0; answers = [];
+    order = shuffle(QUIZ); qi = 0; answers = []; startedAt = Date.now();
     document.getElementById("quiz-start").hidden = true;
     run.hidden = false;
     showQuestion();
@@ -94,15 +95,16 @@ function submit(chosenEntry, btn) {
 function finish() {
     const full = answers.filter(function (a) { return a.full; }).length;
     const ev = answers.filter(function (a) { return a.eventOk; }).length;
+    const secs = Math.round((Date.now() - startedAt) / 1000);
     const attempts = load();
-    attempts.push({ when: new Date().toISOString(), full: full, events: ev, total: answers.length,
+    attempts.push({ when: new Date().toISOString(), secs: secs, full: full, events: ev, total: answers.length,
         missed: answers.filter(function (a) { return !a.full; }).map(function (a) { return a.id; }) });
     save(attempts);
     const missed = answers.filter(function (a) { return !a.full; }).map(function (a) { return QUIZ.find(function (q) { return q.id === a.id; }); });
     run.innerHTML = '<div class="card">' +
         '<p class="score-line">Attempt ' + attempts.length + " saved</p>" +
         '<h3>' + full + " of " + answers.length + " fully right</h3>" +
-        "<p>You read the business event correctly on <strong>" + ev + " of " + answers.length + "</strong> situations.</p>" +
+        "<p>You read the business event correctly on <strong>" + ev + " of " + answers.length + "</strong> situations, in <strong>" + clock(secs) + "</strong> (minutes:seconds).</p>" +
         (missed.length ? '<h3 class="sub">Worth another look</h3><ul class="notice-list">' + missed.map(function (q) {
             return "<li>" + q.prompt + "<br><small>" + q.explain + "</small></li>"; }).join("") + "</ul>" : "<p>No misses this time.</p>") +
         '<div class="row"><button type="button" id="again">Take it again (new order)</button>' +
@@ -115,13 +117,13 @@ function showResults() {
     const view = document.getElementById("results-view");
     if (!attempts.length) { view.innerHTML = '<div class="card"><p>No attempts yet. Take the quiz and your scores will show up here.</p></div>'; return; }
     view.innerHTML = '<div class="card"><h3>My attempts</h3>' +
-        '<table class="entry results"><thead><tr><th>#</th><th>Date</th><th>Fully right</th><th>Event right</th></tr></thead><tbody>' +
+        '<table class="entry results"><thead><tr><th>#</th><th>Date</th><th>Fully right</th><th>Event right</th><th>Time</th></tr></thead><tbody>' +
         attempts.map(function (a, i) {
             const d = new Date(a.when);
             return "<tr><td>" + (i + 1) + "</td><td>" + d.toLocaleDateString() + " " + d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) +
-                "</td><td>" + a.full + " / " + a.total + "</td><td>" + a.events + " / " + a.total + "</td></tr>";
+                "</td><td>" + a.full + " / " + a.total + "</td><td>" + a.events + " / " + a.total + "</td><td>" + clock(a.secs) + "</td></tr>";
         }).join("") + "</tbody></table>" +
-        '<p class="small-note">Saved only in this browser. Useful for the "Did it work?" section: compare your first attempt with later ones.</p>' +
+        '<p class="small-note">Saved only in this browser. Useful for the "Did it work?" section: compare your first attempt with later ones. Time runs from Start to your last answer (minutes:seconds).</p>' +
         '<button type="button" class="ghost" id="clear">Clear my results</button></div>';
     document.getElementById("clear").addEventListener("click", function () {
         if (window.confirm("Delete all saved quiz attempts?")) { save([]); showResults(); }
