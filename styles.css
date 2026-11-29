@@ -793,3 +793,5 @@ main.main-top + header.hero { margin-top: 0; }
     .pair-grid thead { display: none; }
     .pair-grid td { margin-bottom: 8px; }
 }
+.year-note { font-family: var(--sans); font-size: 13px; color: var(--muted); background: var(--paper); border: 1px dashed var(--line); padding: 8px 12px; margin: -4px 0 14px; }
+.year-note::before { content: "Timing: "; font-weight: 700; color: var(--plum); }

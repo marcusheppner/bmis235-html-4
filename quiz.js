@@ -41,6 +41,7 @@ function showQuestion() {
         '<div class="card quiz-card">' +
         '<p class="score-line">Situation ' + (qi + 1) + " of " + order.length + "</p>" +
         '<blockquote>' + q.prompt + "</blockquote>" +
+        '<p class="year-note">' + YEAR_NOTE + "</p>" +
         '<h3 class="sub">Step 1 &middot; What actually happened?</h3>' +
         '<div class="options events">' + eventOrder.map(function (e, i) {
             return '<button type="button" class="option ev" data-i="' + i + '">' + e.text + "</button>"; }).join("") + "</div>" +

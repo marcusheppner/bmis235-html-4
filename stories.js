@@ -38,6 +38,7 @@ function choose(id) {
     document.getElementById("st-count").textContent = "Story " + (i + 1) + " of " + STORIES.length;
     document.getElementById("st-title").textContent = story.title;
     document.getElementById("st-prompt").textContent = story.prompt;
+    document.getElementById("st-year").textContent = YEAR_NOTE;
     render();
     try { history.replaceState(null, "", "#" + story.id); } catch (e) {}
 }

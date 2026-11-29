@@ -29,8 +29,8 @@ const ADJUSTMENTS = [
         entry: [["Rent Expense", "Dr", 1000, "Expense", "December's share of rent is a cost of earning December's revenue."],
                 ["Prepaid Rent", "Cr", 1000, "Asset", "Only two months of space are left, so the asset shrinks."]],
         bs: 2000, is: 1000 },
-      { date: "Feb 28", title: "All three months used",
-        story: "Two more monthly adjustments like December's move the rest of the asset into Rent Expense. Prepaid Rent ends at $0.",
+      { date: "Next Dec 31", title: "Next year-end: the rest is used up",
+        story: "January and February used up the last two months. At the next year-end adjustment, that $2,000 moves into Rent Expense too, and Prepaid Rent ends at $0.",
         entry: null, bs: 0, is: 3000 }
     ]
   },
@@ -418,7 +418,7 @@ const QUIZ_2 = [
     ],
     explain: "The count shows what's left ($500), so what was used is $1,300 − $500 = $800. Notice the second choice uses the same accounts with the wrong story, which is why the story has to come first." },
   { id: "q2-van",
-    prompt: "Peak Delivery bought a $40,000 van two years ago. It has a 5-year life and no residual value. Last year's depreciation was recorded. It's now Dec 31.",
+    prompt: "Peak Delivery bought a $40,000 van on Jan 1 of last year. It has a 5-year life and no residual value. Last year's depreciation was recorded. It's now Dec 31.",
     events: [
       { text: "Another year of the van's usefulness was used up to earn this year's revenue.", entry: ["Depreciation Expense", "Accumulated Depreciation"], correct: true },
       { text: "Depreciation was already recorded last year, so nothing is needed this year.", entry: null },
@@ -592,7 +592,7 @@ const QUIZ_4 = [
     ],
     explain: "The tax is for this year, so it's this year's expense even though cash moves in February: an accrual." },
   { id: "q4-clinic",
-    prompt: "Elm Street Clinic owns a $300,000 building with a 30-year life and no residual value. It's now Dec 31.",
+    prompt: "Elm Street Clinic has owned its $300,000 building since before this year began (it used it all year). The building has a 30-year life and no residual value. It's now Dec 31.",
     events: [
       { text: "Another year of the building's usefulness was used up to run the clinic.", entry: ["Depreciation Expense", "Accumulated Depreciation"], correct: true },
       { text: "Buildings usually go up in value, so there's no depreciation.", entry: null },
@@ -634,6 +634,9 @@ const QUIZ_4 = [
 ];
 
 const QUIZZES = [QUIZ, QUIZ_2, QUIZ_3, QUIZ_4];
+
+/* Shown with every story and quiz situation, so the counting rules are stated, not assumed. */
+const YEAR_NOTE = "The year runs Jan 1 – Dec 31, and the company adjusts once, at year-end (Dec 31). Count months used or earned from the date in the situation (or from Jan 1 if it started before this year) through Dec 31, and assume no adjustments were made earlier in the year.";
 
 /* ---------- THE PAIRING FRAMEWORK (from class / Phillips) ----------
    Deferrals pair  Asset ↔ Expense      or  Liability ↔ Revenue
