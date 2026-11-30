@@ -795,3 +795,26 @@ main.main-top + header.hero { margin-top: 0; }
 }
 .year-note { font-family: var(--sans); font-size: 13px; color: var(--muted); background: var(--paper); border: 1px dashed var(--line); padding: 8px 12px; margin: -4px 0 14px; }
 .year-note::before { content: "Timing: "; font-weight: 700; color: var(--plum); }
+/* Quiz review */
+.result-filter { margin: 4px 0 12px; }
+.review-btn { padding: 4px 12px; font-size: 13px; }
+.weak-list { display: grid; gap: 8px; margin: 6px 0; }
+.weak-row { display: grid; grid-template-columns: minmax(150px, 260px) 1fr 120px; align-items: center; gap: 12px; font-family: var(--sans); font-size: 14px; }
+.weak-row.clean .weak-name { color: #2f6f4f; }
+.weak-val { text-align: right; color: var(--muted); }
+.review-card { margin-top: 16px; }
+.rv-item { border-left: 4px solid var(--line); padding: 8px 14px; margin: 12px 0; background: var(--paper); }
+.rv-item.good { border-left-color: #2f6f4f; }
+.rv-item.bad { border-left-color: var(--gold); }
+.rv-item p { margin: 6px 0; }
+.rv-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-family: var(--sans); font-size: 13px; }
+.rv-num { background: var(--plum); color: #fff; border-radius: 50%; width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; }
+.rv-status { font-weight: 700; }
+.rv-item.good .rv-status { color: #2f6f4f; }
+.rv-item.bad .rv-status { color: var(--gold); }
+.rv-topic { color: var(--muted); }
+@media (max-width: 640px) {
+    .weak-row { grid-template-columns: 1fr 100px; }
+    .weak-row .weak-name { grid-column: 1 / -1; }
+    table.entry.results th:nth-child(5), table.entry.results td:nth-child(5) { display: none; }
+}
