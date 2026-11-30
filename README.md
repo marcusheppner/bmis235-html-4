@@ -43,4 +43,4 @@ See the "Did it work?" section at the bottom of the home page (my own words).
   - **Interest formula:** principal × rate × months/12 matches my class.
   - **Rules:** "one balance sheet account and one income statement account, never Cash" matches my slides.
 - Using the tools to study and taking the practice quizzes, tracking my scores and times in My results.
-- Having my roommate, who is taking Financial Accounting, test the Timeline, Stories and Quiz. From his feedback I put the banner in the same place on every page and added a way to review past quiz attempts, with missed questions and weak spots.
+- Having my roommate Carter, who is taking Financial Accounting, test the Timeline, Stories and Quiz. From his feedback I put the banner in the same place on every page and added a way to review past quiz attempts, with missed questions and weak spots.
