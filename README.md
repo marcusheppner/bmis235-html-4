@@ -30,7 +30,7 @@ See the "Did it work?" section at the bottom of the home page (my own words).
 - What to build: a timeline with visuals, a click-through story page, and a quiz where the business event must be picked before the accounts open. I also asked for 4 practice quizzes so I couldn't answer from memory, attempt counts per quiz, and timing on each attempt.
 - The changes that came from checking the tools against my class: adding the accrual/deferral pairing framework (asset ↔ expense, liability ↔ revenue, asset ↔ revenue, liability ↔ expense), and stating the year-end timing on every story and quiz question instead of assuming it.
 - The site's look in `styles.css` (Gonzaga navy #041E42 and red #C8102E, fonts) and layout decisions such as the full-width banner under my problem statement.
-- The home page's "Did it work?" section, in my own words.
+- The home page's "Did it work?" section, in my own words, and the changes from my classmate test (banner placement and reviewing past quiz attempts).
 
 **AI made:** the HTML, CSS and JavaScript for the home page layout and the three tools; the adjustment timelines, stories and 40 quiz situations with their explanations; and the code for each change I asked for (Claude Code).
 
@@ -43,3 +43,4 @@ See the "Did it work?" section at the bottom of the home page (my own words).
   - **Interest formula:** principal × rate × months/12 matches my class.
   - **Rules:** "one balance sheet account and one income statement account, never Cash" matches my slides.
 - Using the tools to study and taking the practice quizzes, tracking my scores and times in My results.
+- Having my roommate, who is taking Financial Accounting, test the Timeline, Stories and Quiz. From his feedback I put the banner in the same place on every page and added a way to review past quiz attempts, with missed questions and weak spots.
